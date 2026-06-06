@@ -388,6 +388,8 @@ body {
 .about-bullets li i {
     color: var(--primary-light);
     font-size: 1.2rem;
+    width: 30px;
+    text-align: center;
 }
 
 .about-image {
@@ -414,7 +416,7 @@ body {
 
 .skills-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 3rem;
 }
 
@@ -655,7 +657,7 @@ body {
 /* Experience Cards System */
 .experience-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 2.5rem;
     margin-top: 3rem;
 }

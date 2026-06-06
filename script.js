@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Typing Animation
     const typingElement = document.getElementById('typing-text');
-    const words = ["Web Development", "Flutter UI Animations", "Software Development", "Machine Learning"];
+    const words = ["Web Development", "Software Development", "Data Structures & Algorithms", "Machine Learning"];
     let wordIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -32,10 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const type = () => {
         const currentWord = words[wordIndex];
-        const displayText = isDeleting 
-            ? currentWord.substring(0, charIndex - 1) 
+        const displayText = isDeleting
+            ? currentWord.substring(0, charIndex - 1)
             : currentWord.substring(0, charIndex + 1);
-        
+
         typingElement.textContent = displayText;
         charIndex = isDeleting ? charIndex - 1 : charIndex + 1;
 
@@ -106,10 +106,10 @@ document.addEventListener('DOMContentLoaded', () => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
             if (targetId === '#') return;
-            
+
             e.preventDefault();
             const targetElement = document.querySelector(targetId);
-            
+
             if (targetElement) {
                 const offset = 80; // Navbar height
                 const elementPosition = targetElement.getBoundingClientRect().top;
@@ -128,16 +128,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
+
             const name = document.getElementById('contactName').value;
             const email = document.getElementById('contactEmail').value;
             const message = document.getElementById('contactMessage').value;
-            
+
             const phoneNumber = '919207419864'; // Your WhatsApp number
             const text = `Hi, I'm ${name}. %0AEmail: ${email} %0AMessage: ${message}`;
-            
+
             const whatsappUrl = `https://wa.me/${phoneNumber}?text=${text}`;
-            
+
             window.open(whatsappUrl, '_blank');
         });
     }
