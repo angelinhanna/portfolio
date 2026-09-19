@@ -1,0 +1,130 @@
+.skill-network-container {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  margin: 40px 0;
+}
+
+.network-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.network-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.network-line {
+  stroke: var(--border-color);
+  stroke-width: 1;
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.network-line.highlighted {
+  stroke: var(--accent-primary);
+  stroke-width: 2;
+  opacity: 0.8;
+}
+
+.skill-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.node-content {
+  padding: 12px 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.skill-node.active .node-content {
+  background: var(--accent-primary);
+  color: white;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.skill-node.dimmed .node-content {
+  opacity: 0.3;
+}
+
+.skill-node:not(.dimmed):hover .node-content {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.skill-network-mobile {
+  display: none;
+}
+
+.mobile-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.mobile-skill-item {
+  padding: 15px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.mobile-skill-name {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.mobile-skill-connections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.connections-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-right: 5px;
+}
+
+.connection-tag {
+  padding: 4px 8px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .network-canvas {
+    display: none;
+  }
+  
+  .skill-network-mobile {
+    display: block;
+  }
+  
+  .skill-network-container {
+    height: auto;
+  }
+}

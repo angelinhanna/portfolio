@@ -1,0 +1,312 @@
+﻿.education-section .section-subtitle {
+  display: block !important;
+  opacity: 1 !important;
+}
+
+.education-section .section-title {
+  display: block !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+}
+
+.education-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.edu-journey {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.edu-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.edu-track-base {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border-left: 2px dashed color-mix(in srgb, var(--accent-primary) 30%, transparent);
+  opacity: 0.4;
+}
+
+[data-theme='dark'] .edu-track-base {
+  opacity: 0.5;
+}
+
+.edu-track-active {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  transform-origin: top center;
+  background: transparent;
+  border-left: 2px dashed var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-glow);
+  will-change: transform;
+}
+
+.edu-milestones {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.edu-milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: start;
+  gap: 0;
+}
+
+.edu-milestone:nth-child(odd) {
+  transform: translateX(-10px);
+}
+
+.edu-milestone:nth-child(even) {
+  transform: translateX(10px);
+}
+
+.edu-node {
+  grid-column: 2;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.edu-node-core {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 2px solid color-mix(in srgb, var(--text-secondary) 35%, transparent);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: all 0.35s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.edu-node-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--accent-primary);
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+.edu-milestone:hover .edu-node-core,
+.edu-milestone[data-active='true'] .edu-node-core {
+  border-color: var(--accent-primary);
+  color: #fff;
+  background: var(--accent-primary);
+  box-shadow: 0 0 0 6px var(--accent-glow);
+}
+
+.edu-milestone .edu-node-core {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.edu-milestone:hover .edu-node-core {
+  background: var(--accent-primary);
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 8px var(--accent-glow);
+}
+
+.edu-milestone:hover .edu-node-pulse {
+  animation: nodePulse 1.6s ease-out infinite;
+  opacity: 0.6;
+}
+
+.edu-node.active .edu-node-core {
+  border-color: var(--accent-primary);
+  color: #fff;
+  background: var(--accent-primary);
+  box-shadow: 0 0 0 8px var(--accent-glow);
+}
+
+.edu-node.current .edu-node-core {
+  box-shadow: 0 0 0 12px var(--accent-glow), 0 0 30px var(--accent-glow);
+}
+
+@keyframes nodePulse {
+  0% { transform: scale(0.9); opacity: 0.55; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+.edu-card {
+  position: relative;
+  background: color-mix(in srgb, var(--card-bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  padding: 28px 30px;
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+[data-theme='dark'] .edu-card {
+  background: color-mix(in srgb, var(--card-bg) 75%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.edu-milestone.side-left .edu-card {
+  grid-column: 1;
+  grid-row: 1;
+  margin-right: 28px;
+  justify-self: end;
+  width: min(100%, 420px);
+}
+
+.edu-milestone.side-right .edu-card {
+  grid-column: 3;
+  grid-row: 1;
+  margin-left: 28px;
+  justify-self: start;
+  width: min(100%, 420px);
+}
+
+.edu-milestone.side-left .edu-node,
+.edu-milestone.side-right .edu-node {
+  grid-row: 1;
+}
+
+.edu-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 0;
+  background: var(--accent-primary);
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent-primary) 45%, var(--card-border));
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.08), 0 0 24px var(--accent-glow);
+}
+
+.edu-card:hover .edu-card-accent {
+  height: 100%;
+}
+
+.edu-card:hover .edu-detail {
+  transform: translateX(4px);
+}
+
+.edu-year {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 10px;
+}
+
+.edu-degree {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.edu-institution {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.edu-detail {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 16px;
+  transition: transform 0.35s ease;
+}
+
+.edu-grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.grade-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.status-badge {
+  font-size: 0.72rem;
+  background: var(--accent-primary);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 860px) {
+  .edu-track {
+    left: 22px;
+  }
+
+  .edu-milestone {
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+  }
+
+  .edu-node {
+    grid-column: 1;
+  }
+
+  .edu-milestone.side-left .edu-card,
+  .edu-milestone.side-right .edu-card {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .edu-milestones {
+    gap: 48px;
+  }
+
+  .edu-card:hover {
+    transform: translateY(-4px);
+  }
+}

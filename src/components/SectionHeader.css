@@ -1,0 +1,53 @@
+.section-header-block {
+  margin-bottom: 60px;
+  max-width: 720px;
+}
+
+.section-header-block.centered {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section-header-block .section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.section-number {
+  font-variant-numeric: tabular-nums;
+}
+
+.section-label-sep {
+  width: 28px;
+  height: 1px;
+  background: var(--accent-primary);
+  opacity: 0.7;
+}
+
+.section-header-block .section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 14px;
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-primary);
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.section-header-block.centered .section-subtitle {
+  padding-left: 0;
+  border-left: none;
+}

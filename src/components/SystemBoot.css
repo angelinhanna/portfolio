@@ -1,0 +1,78 @@
+.system-boot-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  font-family: 'Courier New', monospace;
+}
+
+.boot-content {
+  text-align: center;
+  max-width: 600px;
+  padding: 40px;
+}
+
+.boot-stages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 60px;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.boot-stage {
+  white-space: nowrap;
+}
+
+.boot-name {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.boot-skip {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.boot-skip:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+@media (max-width: 768px) {
+  .boot-stages {
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+  
+  .boot-name {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+  }
+  
+  .boot-skip {
+    bottom: 20px;
+    right: 20px;
+  }
+}

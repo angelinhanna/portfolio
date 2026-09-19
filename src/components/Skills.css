@@ -1,0 +1,138 @@
+.skills-section {
+  overflow: hidden;
+}
+
+.skills-section .section-header {
+  margin-bottom: 60px;
+}
+
+.skills-section .section-header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.skills-marquee-wrapper {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  position: relative;
+}
+
+.skills-marquee-wrapper::before,
+.skills-marquee-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 150px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.skills-marquee-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-primary), transparent);
+}
+
+.skills-marquee-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-primary), transparent);
+}
+
+.marquee-container {
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+}
+
+.marquee-content {
+  display: flex;
+  gap: 30px;
+  min-width: 200%;
+}
+
+.marquee-container.left .marquee-content {
+  animation: scroll-left linear infinite;
+}
+
+.marquee-container.right .marquee-content {
+  animation: scroll-right linear infinite;
+}
+
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+.skill-card {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 15px 30px;
+  border-radius: 50px;
+  box-shadow: var(--card-shadow);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+
+.skill-icon {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  transition: color var(--transition-normal);
+  display: flex;
+  align-items: center;
+}
+
+.skill-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.skill-card:hover {
+  transform: scale(1.05);
+  border-color: var(--accent-primary);
+  box-shadow: 0 10px 25px var(--accent-glow);
+}
+
+.skill-card:hover .skill-icon {
+  color: var(--accent-primary);
+}
+
+@media (max-width: 768px) {
+  .skills-marquee-wrapper::before,
+  .skills-marquee-wrapper::after {
+    width: 50px;
+  }
+  .skill-card {
+    padding: 10px 20px;
+  }
+  .skill-icon {
+    font-size: 1.2rem;
+  }
+  .skill-name {
+    font-size: 0.9rem;
+  }
+}
+
+.skills-network-section {
+  margin-top: 60px;
+  padding: 40px 0;
+}
+
+.network-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.network-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}

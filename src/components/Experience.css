@@ -1,0 +1,316 @@
+﻿/* =========================================================
+   Experience — Premium 2×2 Interactive Showcase
+   Scoped to #experience / .experience-section only
+   ========================================================= */
+
+.experience-section {
+  background: var(--bg-secondary);
+  position: relative;
+  overflow: hidden;
+  max-width: none;
+  width: 100%;
+  padding: 100px 5%;
+}
+
+.experience-section > .section-header-block {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 60px;
+}
+
+.experience-section .section-subtitle {
+  display: block !important;
+  opacity: 1 !important;
+}
+
+.experience-section .section-title {
+  display: block !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+}
+
+/* —— Grid Layout —— */
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* —— Card Wrapper —— */
+.exp-card-wrapper {
+  perspective: 1000px;
+  will-change: transform, opacity, filter;
+}
+
+/* —— Card Base —— */
+.exp-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--card-bg) 85%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 36px 32px 32px;
+  box-shadow: var(--card-shadow);
+  transform-style: preserve-3d;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+  opacity: 0.85;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="dark"] .exp-card {
+  background: rgba(15, 15, 17, 0.75);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] .exp-card {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.exp-card.is-hovered {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--card-border));
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.3), 0 0 0 1px color-mix(in srgb, var(--accent-primary) 25%, transparent), 0 0 40px var(--accent-glow);
+}
+
+/* —— Spotlight Effect —— */
+.exp-card-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+
+[data-theme="light"] .exp-card-spotlight {
+  mix-blend-mode: multiply;
+}
+
+.exp-card.is-hovered .exp-card-spotlight {
+  opacity: 1;
+}
+
+/* —— Card Number —— */
+.exp-card-number {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+  transition: opacity 0.4s ease, color 0.4s ease;
+}
+
+.exp-card.is-hovered .exp-card-number {
+  opacity: 0.12;
+  color: var(--accent-primary);
+}
+
+[data-theme="dark"] .exp-card.is-hovered .exp-card-number {
+  opacity: 0.18;
+}
+
+/* —— Card Type Badge —— */
+.exp-card-type {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+/* —— Card Role —— */
+.exp-card-role {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.2;
+  position: relative;
+  z-index: 2;
+}
+
+/* —— Card Company —— */
+.exp-card-company {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+/* —— Card Summary —— */
+.exp-card-summary {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  max-width: 48ch;
+  position: relative;
+  z-index: 2;
+}
+
+/* —— Card Description (Hover Reveal) —— */
+.exp-card-description {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* —— Technology Tags —— */
+.exp-card-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.exp-tech-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--bg-tertiary) 60%, transparent);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.exp-card.is-hovered .exp-tech-tag {
+  border-color: color-mix(in srgb, var(--accent-primary) 30%, var(--card-border));
+  transform: translateY(-2px);
+}
+
+/* —— Border Glow Animation —— */
+.exp-card-border-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg, transparent 0%, transparent 40%, var(--accent-primary) 50%, transparent 60%, transparent 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.exp-card.is-hovered .exp-card-border-glow {
+  opacity: 1;
+  animation: borderGlow 3s linear infinite;
+}
+
+@keyframes borderGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* —— Responsive Design —— */
+@media (max-width: 900px) {
+  .exp-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .exp-card {
+    min-height: auto;
+    padding: 28px 24px 24px;
+  }
+
+  .exp-card-number {
+    font-size: 2.5rem;
+    top: 20px;
+    right: 20px;
+  }
+
+  .exp-card-spotlight {
+    opacity: 0;
+  }
+
+  .exp-card-border-glow {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .experience-section {
+    padding: 80px 4%;
+  }
+
+  .exp-card {
+    padding: 24px 20px 20px;
+  }
+
+  .exp-card-role {
+    font-size: 1.15rem;
+  }
+
+  .exp-card-company {
+    font-size: 0.9rem;
+  }
+
+  .exp-card-summary {
+    font-size: 0.85rem;
+  }
+}
+
+/* —— Reduced Motion —— */
+@media (prefers-reduced-motion: reduce) {
+  .exp-card-wrapper,
+  .exp-card,
+  .exp-card-number,
+  .exp-card-spotlight,
+  .exp-card-border-glow {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .exp-card {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .exp-card-spotlight {
+    opacity: 0 !important;
+  }
+
+  .exp-card-border-glow {
+    opacity: 0 !important;
+  }
+}
